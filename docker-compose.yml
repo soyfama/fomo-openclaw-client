@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  openclaw-manager:
+    build: .
+    container_name: openclaw-${CLIENT_NAME:-client}
+    restart: unless-stopped
+    ports:
+      - "${OPENCLAW_PORT:-18800}:18800"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - FOMO_CORE_URL=${FOMO_CORE_URL:-https://core.fomo.com.ar}
+      - PROJECT_API_KEY=${PROJECT_API_KEY}
+      - TWENTY_URL=${TWENTY_URL:-https://crm.fomo.com.ar}
+      - TWENTY_API_KEY=${TWENTY_API_KEY}
+      - AGENT_ID_SALES=${AGENT_ID_SALES}
+      - AGENT_ID_CS=${AGENT_ID_CS}
+      - AGENT_ID_OPS=${AGENT_ID_OPS}
+      - AGORA_TELEGRAM_CHAT_ID=${AGORA_TELEGRAM_CHAT_ID:-}
+    volumes:
+      - openclaw-data:/home/openclaw/workspace/memory
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:18800/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  openclaw-data:

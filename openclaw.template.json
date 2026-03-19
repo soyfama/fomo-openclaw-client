@@ -1,0 +1,15 @@
+{
+  "port": 18800,
+  "model": "anthropic/claude-sonnet-4-6",
+  "channels": {
+    "telegram": {
+      "botToken": "{{TELEGRAM_BOT_TOKEN}}"
+    }
+  },
+  "allowFrom": ["{{OWNER_TELEGRAM_ID}}"],
+  "workspace": "/home/openclaw/workspace",
+  "heartbeat": {
+    "enabled": true,
+    "intervalMinutes": 30
+  }
+}
